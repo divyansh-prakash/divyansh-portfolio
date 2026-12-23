@@ -3,6 +3,7 @@ import Contact from "./components/contact/index";
 import Experience from "./components/experience/page";
 import HeroSection from "./components/hero-section/page";
 import Skills from "./components/skills/page";
+import Projects from "./components/projects";
 import SectionReveal from "./components/SectionReveal";
 
 import "./css/card.css";
@@ -24,9 +25,9 @@ export default function Home() {
           <Skills />
         </SectionReveal>
 
-        {/* <SectionReveal>
+        <SectionReveal>
           <Projects />
-        </SectionReveal> */}
+        </SectionReveal>
 
         <SectionReveal>
           <Contact />

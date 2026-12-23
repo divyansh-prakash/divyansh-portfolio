@@ -89,23 +89,23 @@ function About() {
 
             <div className="flex flex-wrap gap-8 items-center mt-4">
               <div className="flex flex-col">
-                <span className="text-3xl font-black text-white">5+</span>
+                <span className="text-3xl font-black text-white">~6</span>
                 <span className="text-xs text-slate-500 uppercase tracking-widest font-bold">
                   Years Experience
                 </span>
               </div>
               <div className="w-[1px] h-10 bg-white/10" />
               <div className="flex flex-col">
-                <span className="text-3xl font-black text-white">15+</span>
+                <span className="text-3xl font-black text-white">5</span>
                 <span className="text-xs text-slate-500 uppercase tracking-widest font-bold">
-                  Global Projects
+                  Engineers Guided
                 </span>
               </div>
               <div className="w-[1px] h-10 bg-white/10" />
               <div className="flex flex-col">
-                <span className="text-3xl font-black text-white">10+</span>
+                <span className="text-3xl font-black text-white">3</span>
                 <span className="text-xs text-slate-500 uppercase tracking-widest font-bold">
-                  Tech Mastered
+                  Chrome Extensions
                 </span>
               </div>
             </div>

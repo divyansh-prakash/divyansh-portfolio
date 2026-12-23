@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Divyansh Prakash | Front end Developer",
-    description: "Building modern web applications and AI automations.",
+    description: "Building modern web applications with Angular and React.",
     images: ["/Website-overview.png"],
   },
   robots: {

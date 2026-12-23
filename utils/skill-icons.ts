@@ -18,6 +18,14 @@ import {
   SiAdobeillustrator,
   SiAdobephotoshop,
   SiFreelancer,
+  SiAngular,
+  SiReactivex,
+  SiRedux,
+  SiSass,
+  SiVite,
+  SiGooglechrome,
+  SiSonarqube,
+  SiClaude,
 } from "react-icons/si";
 import { IconType } from "react-icons";
 
@@ -25,6 +33,26 @@ export const getSkillIcon = (skill: string): IconType => {
   const skillLower = skill.toLowerCase();
 
   switch (skillLower) {
+    case "angular":
+    case "angular signals":
+    case "ngrx signal store":
+    case "reactive forms":
+    case "angular material":
+      return SiAngular;
+    case "rxjs":
+      return SiReactivex;
+    case "redux toolkit":
+      return SiRedux;
+    case "scss":
+      return SiSass;
+    case "vite":
+      return SiVite;
+    case "chrome extensions":
+      return SiGooglechrome;
+    case "sonarqube":
+      return SiSonarqube;
+    case "claude code":
+      return SiClaude;
     case "html":
       return SiHtml5;
     case "css":
