@@ -6,6 +6,7 @@ export default {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/themes/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     container: {
@@ -14,6 +15,31 @@ export default {
     },
     extend: {
       colors: {
+        // Set per theme in src/themes/themes.css.
+        ground: "rgb(var(--ground) / <alpha-value>)",
+        white: "rgb(var(--white) / <alpha-value>)",
+        red: {
+          "300": "rgb(var(--red-300) / <alpha-value>)",
+          "400": "rgb(var(--red-400) / <alpha-value>)",
+          "500": "rgb(var(--red-500) / <alpha-value>)",
+          "600": "rgb(var(--red-600) / <alpha-value>)",
+          "700": "rgb(var(--red-700) / <alpha-value>)",
+          "800": "rgb(var(--red-800) / <alpha-value>)",
+          "900": "rgb(var(--red-900) / <alpha-value>)",
+          "950": "rgb(var(--red-950) / <alpha-value>)",
+        },
+        slate: {
+          "200": "rgb(var(--slate-200) / <alpha-value>)",
+          "300": "rgb(var(--slate-300) / <alpha-value>)",
+          "400": "rgb(var(--slate-400) / <alpha-value>)",
+          "500": "rgb(var(--slate-500) / <alpha-value>)",
+          "600": "rgb(var(--slate-600) / <alpha-value>)",
+        },
+        gray: {
+          "200": "rgb(var(--gray-200) / <alpha-value>)",
+          "400": "rgb(var(--gray-400) / <alpha-value>)",
+          "500": "rgb(var(--gray-500) / <alpha-value>)",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

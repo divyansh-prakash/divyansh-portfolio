@@ -7,6 +7,7 @@ import { IoLogoGithub, IoMdCall } from "react-icons/io";
 import { MdAlternateEmail } from "react-icons/md";
 import { personalData } from "@/../utils/Data/PersonalData";
 import ContactWithoutCaptcha from "./contact-without-captcha";
+import Themed from "@/themes/Themed";
 import SectionReveal from "../SectionReveal";
 import { MapPin, Send, MessageSquare } from "lucide-react";
 
@@ -28,7 +29,7 @@ const ContactInfoCard = ({
   <Link
     href={href}
     target="_blank"
-    className="group relative flex items-center gap-4 p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 shadow-xl"
+    className="panel group relative flex items-center gap-4 p-4 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/10 transition-all duration-300 shadow-xl"
   >
     <div
       className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300`}
@@ -98,7 +99,7 @@ function ContactSection() {
       <div className="container mx-auto px-4 lg:px-8">
         <SectionReveal direction="up">
           <div className="flex flex-col items-center gap-6 mb-20">
-            <div className="flex items-center gap-3 text-red-500">
+            <div className="base-only flex items-center gap-3 text-red-500">
               <div className="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
                 <MessageSquare className="w-5 h-5 shadow-[0_0_10px_rgba(239,68,68,0.5)]" />
               </div>
@@ -107,10 +108,17 @@ function ContactSection() {
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight text-center">
-              Let's{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
-                Connect
-              </span>
+              <Themed
+                base={
+                  <>
+                    Let's{" "}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
+                      Connect
+                    </span>
+                  </>
+                }
+                comic="Call for backup"
+              />
             </h2>
             <p className="text-slate-400 text-lg max-w-2xl text-center">
               Have a project in mind or just want to say hi? I'm always open to
@@ -173,7 +181,7 @@ function ContactSection() {
                         key={social.label}
                         href={social.href}
                         target="_blank"
-                        className="w-14 h-14 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center hover:bg-white/[0.05] hover:border-white/20 hover:scale-110 transition-all duration-300"
+                        className="action w-14 h-14 rounded-2xl border border-white/5 bg-white/[0.02] flex items-center justify-center hover:bg-white/[0.05] hover:border-white/20 hover:scale-110 transition-all duration-300"
                         aria-label={social.label}
                       >
                         <social.icon

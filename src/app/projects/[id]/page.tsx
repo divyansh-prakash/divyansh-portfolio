@@ -67,7 +67,7 @@ export default async function ProjectDetails({ params }: Props) {
         {project.tools.map((tool) => (
           <li
             key={tool}
-            className="rounded-full border border-red-500/20 bg-red-500/10 px-4 py-1.5 text-sm font-medium text-red-300"
+            className="chip rounded-full border border-red-500/20 bg-red-500/10 px-4 py-1.5 text-sm font-medium text-red-300"
           >
             {tool}
           </li>

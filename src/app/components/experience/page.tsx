@@ -2,6 +2,7 @@
 import { experiences } from "@/../utils/Data/experience";
 import { BsPersonWorkspace } from "react-icons/bs";
 import { Calendar, Building2, ChevronRight } from "lucide-react";
+import Themed from "@/themes/Themed";
 import SectionReveal from "../SectionReveal";
 
 function Experience() {
@@ -15,11 +16,11 @@ function Experience() {
 
       <div className="flex justify-center mb-20 lg:mb-32">
         <div className="flex items-center">
-          <span className="w-24 h-[2px] bg-gradient-to-r from-transparent to-red-600"></span>
-          <span className="bg-[#050505] border border-red-600/30 w-fit text-white p-3 px-8 text-2xl font-bold rounded-full shadow-[0_0_20px_rgba(220,38,38,0.2)]">
-            Professional Journey
+          <span className="ornament w-24 h-[2px] bg-gradient-to-r from-transparent to-red-600"></span>
+          <span className="section-title bg-ground border border-red-600/30 w-fit text-white p-3 px-8 text-2xl font-bold rounded-full shadow-[0_0_20px_rgba(220,38,38,0.2)]">
+            <Themed base="Professional Journey" comic="The story so far" />
           </span>
-          <span className="w-24 h-[2px] bg-gradient-to-l from-transparent to-red-600"></span>
+          <span className="ornament w-24 h-[2px] bg-gradient-to-l from-transparent to-red-600"></span>
         </div>
       </div>
 
@@ -35,17 +36,22 @@ function Experience() {
                   className={`flex flex-col md:flex-row items-center gap-8 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
                 >
                   {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 rounded-xl bg-[#050505] border-2 border-red-600 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 rounded-xl bg-ground border-2 border-red-600 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
                     <BsPersonWorkspace className="text-red-600 w-5 h-5" />
                   </div>
 
                   {/* Date Badge (Mobile: visible, Desktop: visible) */}
                   <div
-                    className={`w-full md:w-1/2 flex ${index % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}
+                    className={`w-full pl-16 md:pl-0 md:w-1/2 flex ${index % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}
                   >
-                    <div className="bg-white/5 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-slate-400 text-sm font-medium">
+                    <div className="caption bg-white/5 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-slate-400 text-sm font-medium">
                       <Calendar className="w-4 h-4 text-red-600" />
-                      {exp.duration}
+                      <span>
+                        <span className="comic-only">
+                          Chapter {experiences.length - index}{" "}
+                        </span>
+                        {exp.duration}
+                      </span>
                     </div>
                   </div>
 
@@ -53,7 +59,7 @@ function Experience() {
                   <div
                     className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:text-left" : "md:text-left"}`}
                   >
-                    <div className="group relative p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md hover:border-red-600/50 transition-all duration-500 shadow-xl hover:shadow-red-600/10">
+                    <div className="panel group relative p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md hover:border-red-600/50 transition-all duration-500 shadow-xl hover:shadow-red-600/10">
                       <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1">
                           <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
@@ -81,7 +87,7 @@ function Experience() {
                       </div>
 
                       {/* Animated Glow Border (Hover) */}
-                      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-red-600/20 via-transparent to-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                      <div className="base-only absolute inset-0 rounded-3xl bg-gradient-to-br from-red-600/20 via-transparent to-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                     </div>
                   </div>
                 </div>

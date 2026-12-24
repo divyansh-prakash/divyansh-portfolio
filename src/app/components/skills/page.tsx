@@ -2,6 +2,7 @@
 import { skillsData } from "@/../utils/Data/skills";
 import { getSkillIcon, getSkillColor } from "@/../utils/skill-icons";
 import Marquee from "react-fast-marquee";
+import Themed from "@/themes/Themed";
 import SectionReveal from "../SectionReveal";
 
 const SkillItem = ({ skill }: { skill: string }) => {
@@ -10,7 +11,7 @@ const SkillItem = ({ skill }: { skill: string }) => {
 
   return (
     <div className="mx-4 my-4 group">
-      <div className="relative px-8 py-6 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl transition-all duration-500 hover:border-red-500/30 hover:bg-white/[0.05] flex items-center gap-4 shadow-xl">
+      <div className="panel skill relative px-8 py-6 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl transition-all duration-500 hover:border-red-500/30 hover:bg-white/[0.05] flex items-center gap-4 shadow-xl">
         <div
           className="text-3xl transition-all duration-500 group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_var(--icon-color)]"
           style={{ "--icon-color": color } as React.CSSProperties}
@@ -49,7 +50,7 @@ function Skills() {
         <div className="flex flex-col items-center mb-16 lg:mb-24">
           <SectionReveal direction="down">
             <div className="flex flex-col items-center gap-4">
-              <div className="flex items-center gap-3 text-red-500">
+              <div className="base-only flex items-center gap-3 text-red-500">
                 <span className="w-8 h-[1px] bg-red-500/50"></span>
                 <span className="text-xs font-bold uppercase tracking-[0.5em]">
                   Inventory
@@ -57,10 +58,17 @@ function Skills() {
                 <span className="w-8 h-[1px] bg-red-500/50"></span>
               </div>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter text-center">
-                The{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
-                  Tech Stack
-                </span>
+                <Themed
+                  base={
+                    <>
+                      The{" "}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
+                        Tech Stack
+                      </span>
+                    </>
+                  }
+                  comic="Powers and gadgets"
+                />
               </h2>
             </div>
           </SectionReveal>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "@/themes/themes.css";
+import ThemeBackdrop from "@/themes/ThemeBackdrop";
+import { DEFAULT_THEME, findTheme, themeBootScript } from "@/themes/themes";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTopButton from "@/../utils/ScrollToTopButton";
@@ -13,6 +16,18 @@ const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
   weight: "100 900",
+});
+// Only comic themes use these, so they are not preloaded for everyone.
+const display = localFont({
+  src: "./fonts/BowlbyOne.woff2",
+  variable: "--font-display",
+  preload: false,
+});
+const lettering = localFont({
+  src: "./fonts/ComicNeue-Bold.woff2",
+  variable: "--font-lettering",
+  weight: "700",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -29,8 +44,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Divyansh Prakash" }],
   openGraph: {
     title: "Divyansh Prakash | Personal Portfolio",
-    description:
-      "Front end Developer — Building the future of the web.",
+    description: "Front end Developer — Building the future of the web.",
     url: "",
     siteName: "Divyansh Prakash Portfolio",
     images: [
@@ -62,10 +76,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-theme={DEFAULT_THEME}
+      data-universe={findTheme(DEFAULT_THEME)?.universe}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${lettering.variable} antialiased`}
       >
+        <ThemeBackdrop />
         <Navbar />
         <main className="text-white">
           <div className="container">{children}</div>

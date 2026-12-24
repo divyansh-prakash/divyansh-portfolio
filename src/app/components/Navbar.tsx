@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
+import ThemePicker from "@/themes/ThemePicker";
 
 const navItems = [
   { label: "About", to: "about" },
@@ -78,7 +79,7 @@ const Navbar = () => {
     <nav
       className={`sticky top-0 z-[9999] transition-all duration-500 ${
         isScrolled
-          ? "bg-[#050505]/80 backdrop-blur-xl border-b border-white/10 py-2"
+          ? "nav-scrolled bg-ground/80 backdrop-blur-xl border-b border-white/10 py-2"
           : "bg-transparent py-4"
       }`}
     >
@@ -92,13 +93,17 @@ const Navbar = () => {
             alt="Divyansh Prakash"
             width={isScrolled ? 50 : 60}
             height={isScrolled ? 50 : 60}
-            className="transition-all duration-500"
+            className="site-logo transition-all duration-500"
           />
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="ml-auto mr-8 hidden md:flex items-center space-x-4 lg:space-x-8">
           {navItems.map((item) => renderLink(item))}
+        </div>
+
+        <div className="ml-auto mr-2 md:ml-0 md:mr-0">
+          <ThemePicker />
         </div>
 
         {/* Mobile Menu Button */}
@@ -143,7 +148,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       {isMenuOpen && (
-        <div className="absolute top-full left-0 w-full bg-[#050505]/95 backdrop-blur-2xl border-b border-white/10 md:hidden animate-in slide-in-from-top duration-300">
+        <div className="absolute top-full left-0 w-full bg-ground/95 backdrop-blur-2xl border-b border-white/10 md:hidden animate-in slide-in-from-top duration-300">
           <div className="container mx-auto px-6 py-8 flex flex-col space-y-2">
             {navItems.map((item) => renderLink(item, true))}
           </div>

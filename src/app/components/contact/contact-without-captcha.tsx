@@ -77,7 +77,7 @@ const ContactWithoutCaptcha = () => {
   };
 
   return (
-    <div className="relative group p-8 lg:p-10 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl shadow-2xl">
+    <div className="panel relative group p-8 lg:p-10 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl shadow-2xl">
       <div className="flex flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h3 className="text-2xl font-bold text-white tracking-tight">
@@ -160,11 +160,11 @@ const ContactWithoutCaptcha = () => {
             )}
 
             <button
-              className="relative group/btn overflow-hidden rounded-2xl bg-gradient-to-r from-red-600 to-red-900 p-[1px] transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
+              className="action action-main relative group/btn overflow-hidden rounded-2xl bg-gradient-to-r from-red-600 to-red-900 p-[1px] transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
               onClick={handleSendMail}
               disabled={isLoading}
             >
-              <div className="relative flex items-center justify-center gap-2 bg-[#050505] group-hover/btn:bg-transparent transition-all rounded-[15px] px-8 py-4 text-white font-bold uppercase tracking-widest text-sm">
+              <div className="relative flex items-center justify-center gap-2 bg-ground group-hover/btn:bg-transparent transition-all rounded-[15px] px-8 py-4 text-white font-bold uppercase tracking-widest text-sm">
                 {isLoading ? (
                   <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                 ) : (
@@ -180,7 +180,7 @@ const ContactWithoutCaptcha = () => {
       </div>
 
       {/* Decorative Accent */}
-      <div className="absolute w-1 h-20 bg-gradient-to-b from-red-600 to-transparent left-0 top-20 rounded-full" />
+      <div className="base-only absolute w-1 h-20 bg-gradient-to-b from-red-600 to-transparent left-0 top-20 rounded-full" />
     </div>
   );
 };
