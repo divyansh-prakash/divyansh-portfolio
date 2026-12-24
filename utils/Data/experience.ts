@@ -1,4 +1,5 @@
 // The first three jobs use the resume's wording. Keep the two in step.
+// The internship is here on purpose: the resume leaves it out to save space.
 // The strongest points come first: the page shows a few and folds the rest.
 export const experiences = [
   {

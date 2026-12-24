@@ -68,61 +68,11 @@
   --cover-title: #ffe500;
 }
 
-[data-theme="night"] {
-  color-scheme: dark;
-  --ground: 21 27 69;
-  --white: 246 243 255;
-  --soft-rgb: 190 196 232;
-  --pop-rgb: 255 190 77;
-  --line: #080b24;
-  --panel: #232c6b;
-  --shadow: #080b24;
-  --caption: #ffb020;
-  --art-1: #ff6b81;
-  --art-2: #ffb020;
-  --art-3: #4454c4;
-  --cover-sky: #2b368c;
-  --cover-rays: #34419f;
-  --cover-dots: #ff6b81;
-  --cover-coat: #ff6b81;
-  --cover-suit: #151b45;
-  --cover-accent: #ffb020;
-  --cover-skin: #a96b45;
-  --cover-a: #ffd27a;
-  --cover-b: #4454c4;
-  --cover-c: #6a78dd;
-  --cover-title: #ffb020;
-}
-
-[data-theme="cosmos"] {
-  color-scheme: dark;
-  --ground: 43 11 69;
-  --white: 251 243 255;
-  --soft-rgb: 214 190 236;
-  --pop-rgb: 84 240 214;
-  --line: #12021f;
-  --panel: #431768;
-  --shadow: #12021f;
-  --caption: #36e8cb;
-  --art-1: #ff8a4c;
-  --art-2: #36e8cb;
-  --art-3: #8a3fd1;
-  --cover-sky: #5a1f94;
-  --cover-rays: #6b2aab;
-  --cover-dots: #ff8a4c;
-  --cover-coat: #36e8cb;
-  --cover-suit: #2b0b45;
-  --cover-accent: #ff8a4c;
-  --cover-skin: #a96b45;
-  --cover-a: #f3e6ff;
-  --cover-b: #1d6f78;
-  --cover-c: #8a3fd1;
-  --cover-title: #36e8cb;
-}
-
 /* ---------- Showing the right version ---------- */
 html:not([data-universe="comic"]) .comic-only,
-[data-universe="comic"] .base-only {
+html:not([data-universe="cinema"]) .cinema-only,
+html:is([data-universe="comic"], [data-universe="cinema"]) .base-only,
+[data-universe="cinema"] .not-cinema {
   display: none !important;
 }
 
@@ -317,30 +267,13 @@ html:not([data-universe="comic"]) .comic-only,
   pointer-events: none;
 }
 .theme-backdrop > * {
-  display: none;
   position: absolute;
-}
-[data-theme="press"] .scene-press,
-[data-theme="night"] .scene-night,
-[data-theme="cosmos"] .scene-cosmos {
-  display: block;
 }
 .scene-press {
   inset: 0;
   background: radial-gradient(circle, #00a9e0 32%, transparent 34%) 0 0 / 16px
     16px;
   mask-image: linear-gradient(115deg, transparent 52%, rgb(0 0 0 / 0.75));
-}
-.scene-night {
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 26vh;
-}
-.scene-cosmos {
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 /* Soft glows and glare belong to the original look. */
@@ -493,10 +426,6 @@ html:not([data-universe="comic"]) .comic-only,
   box-shadow: 12px 12px 0 var(--shadow);
   transform: rotate(1.5deg);
 }
-[data-theme="night"] .comic-cover,
-[data-theme="cosmos"] .comic-cover {
-  box-shadow: 12px 12px 0 var(--art-1);
-}
 .comic-cover svg {
   display: block;
   width: 100%;
@@ -532,14 +461,6 @@ html:not([data-universe="comic"]) .comic-only,
 .cover-strip {
   fill: var(--text);
   font-size: 16.5px;
-}
-.cover-night,
-.cover-cosmos {
-  display: none;
-}
-[data-theme="night"] .cover-night,
-[data-theme="cosmos"] .cover-cosmos {
-  display: inline;
 }
 
 /* Fact card beside the introduction */

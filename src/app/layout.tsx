@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "@/themes/themes.css";
+import "@/themes/cinema.css";
 import ThemeBackdrop from "@/themes/ThemeBackdrop";
 import { DEFAULT_THEME, findTheme, themeBootScript } from "@/themes/themes";
 import { ToastContainer } from "react-toastify";
@@ -28,6 +29,13 @@ const lettering = localFont({
   src: "./fonts/ComicNeue-Bold.woff2",
   variable: "--font-lettering",
   weight: "700",
+  preload: false,
+});
+
+const poster = localFont({
+  src: "./fonts/SairaCondensed-ExtraBold.woff2",
+  variable: "--font-poster",
+  weight: "800",
   preload: false,
 });
 
@@ -89,7 +97,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${lettering.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${lettering.variable} ${poster.variable} antialiased`}
       >
         <ThemeBackdrop />
         <Navbar />

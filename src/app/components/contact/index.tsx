@@ -44,6 +44,7 @@ const ContactSection = () => (
             </>
           }
           comic="Call for backup"
+          cinema="Join the next mission"
         />
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-lg text-slate-400">

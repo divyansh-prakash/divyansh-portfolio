@@ -24,6 +24,7 @@ const About = () => (
           </>
         }
         comic="Origin story"
+        cinema="Personnel file"
       />
     </h2>
     <div className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-[1.25fr_1fr]">
@@ -34,7 +35,11 @@ const About = () => (
       </div>
       <div className="panel fact-file overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]">
         <h3>
-          <Themed base="At a glance" comic="Character file" />
+          <Themed
+            base="At a glance"
+            comic="Character file"
+            cinema="Known facts"
+          />
         </h3>
         <dl>
           {facts.map((fact) => (

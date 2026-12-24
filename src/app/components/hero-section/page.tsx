@@ -126,7 +126,7 @@ const HeroSection = () => {
   return (
     <section
       ref={containerRef}
-      className="relative flex flex-col items-center justify-center overflow-hidden py-8 lg:py-12"
+      className="not-cinema relative flex flex-col items-center justify-center overflow-hidden py-8 lg:py-12"
     >
       {/* Background Ambient Glows */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/10 blur-[120px] rounded-full animate-pulse" />

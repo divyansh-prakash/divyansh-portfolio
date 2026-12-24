@@ -204,33 +204,6 @@ const ComicCover = () => {
           mask="url(#cover-mask)"
         />
 
-        <g className="layer-far">
-          <g className="cover-night">
-            <circle
-              cx="92"
-              cy="196"
-              r="42"
-              fill="#fff3cf"
-              stroke="var(--line)"
-              strokeWidth="4"
-            />
-          </g>
-          <g className="cover-cosmos" stroke="var(--line)" strokeWidth="4">
-            <circle cx="88" cy="206" r="36" fill="#ff8a4c" />
-            <ellipse
-              cx="88"
-              cy="206"
-              rx="62"
-              ry="13"
-              fill="none"
-              stroke="#f3e6ff"
-              strokeWidth="7"
-              transform="rotate(-20 88 206)"
-            />
-            <circle cx="392" cy="330" r="17" fill="#36e8cb" />
-          </g>
-        </g>
-
         <g className="layer-mid">
           <BrowserWindow
             x={-24}

@@ -1,5 +1,6 @@
 import { Project } from "@/../utils/Data/projects-data";
 import { ArrowRight, Calendar } from "lucide-react";
+import MissionArt from "@/themes/MissionArt";
 import Link from "next/link";
 
 const ProjectCard = ({ project }: { project: Project }) => (
@@ -8,6 +9,7 @@ const ProjectCard = ({ project }: { project: Project }) => (
     title={`Read how ${project.name.toLowerCase()} was built`}
     className="panel issue group flex h-full flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-colors duration-300 hover:border-red-600/50"
   >
+    <MissionArt id={project.id} />
     <p className="flex items-center gap-2 text-sm font-medium text-slate-400">
       <Calendar className="h-4 w-4 text-red-600" />
       {project.date}

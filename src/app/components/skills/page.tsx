@@ -30,6 +30,7 @@ function Skills() {
             </>
           }
           comic="Powers and gadgets"
+          cinema="The arsenal"
         />
       </h2>
 

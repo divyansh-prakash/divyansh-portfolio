@@ -9,6 +9,9 @@ const Footer = () => (
         India.
       </p>
     </div>
+    <p className="cinema-only cinema-stinger">
+      The Architect will return, probably with another Chrome extension.
+    </p>
   </footer>
 );
 

@@ -25,6 +25,8 @@ export const playThemeWipe = ({ x, y, theme, onCovered }: Wipe) => {
     return Promise.resolve();
   }
 
+  if (theme.universe === "cinema") return playBlastDoors(theme, onCovered);
+
   const width = window.innerWidth;
   const height = window.innerHeight;
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -105,5 +107,28 @@ export const playThemeWipe = ({ x, y, theme, onCovered }: Wipe) => {
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+  });
+};
+
+/** Two steel doors slam shut on the title, flash, and part on the new theme. */
+const playBlastDoors = (theme: Theme, onCovered: () => void) => {
+  const doors = document.createElement("div");
+  doors.className = "blast-doors";
+  doors.setAttribute("aria-hidden", "true");
+  const title = document.createElement("b");
+  title.textContent = theme.sfx;
+  doors.append(document.createElement("i"), document.createElement("i"), title);
+  document.body.append(doors);
+
+  return new Promise<void>((resolve) => {
+    window.setTimeout(() => {
+      onCovered();
+      doors.classList.add("is-shut");
+    }, 420);
+    window.setTimeout(() => doors.classList.add("is-opening"), 1250);
+    window.setTimeout(() => {
+      doors.remove();
+      resolve();
+    }, 1900);
   });
 };

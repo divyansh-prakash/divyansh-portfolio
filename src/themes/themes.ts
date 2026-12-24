@@ -2,7 +2,8 @@
  * Every look the site can wear. To add one:
  *  1. add an entry here,
  *  2. add its colours in themes.css under [data-theme="<id>"].
- * Themes with universe "comic" also get the comic cover, panels and wording.
+ * The universe picks the layout and wording: "comic" is the printed comic,
+ * "cinema" is the superhero film.
  */
 export const themes = [
   {
@@ -16,26 +17,18 @@ export const themes = [
   {
     id: "press",
     universe: "comic",
-    name: "Four-Colour Press",
+    name: "Comic Book",
     blurb: "Bright ink on fresh paper",
     sfx: "Shipped!",
     swatch: ["#d8f2fc", "#c9005b", "#ffe500"],
   },
   {
-    id: "night",
-    universe: "comic",
-    name: "Night Deploy",
-    blurb: "Rooftops after dark",
-    sfx: "Merged!",
-    swatch: ["#151b45", "#ff6b81", "#ffb020"],
-  },
-  {
-    id: "cosmos",
-    universe: "comic",
-    name: "Deep Cosmos",
-    blurb: "Far beyond the browser",
-    sfx: "Launched!",
-    swatch: ["#2b0b45", "#ff8a4c", "#36e8cb"],
+    id: "blockbuster",
+    universe: "cinema",
+    name: "Blockbuster",
+    blurb: "A superhero film, starring me",
+    sfx: "The Architect",
+    swatch: ["#0a1822", "#ff6a2b", "#58c7f3"],
   },
 ] as const;
 
@@ -68,7 +61,7 @@ export const applyTheme = (id: ThemeId) => {
 
 /**
  * Runs before first paint, so a saved theme never flashes the default one.
- * A link such as /?theme=night opens the site in that theme.
+ * A link such as /?theme=blockbuster opens the site in that theme.
  */
 export const themeBootScript = `(function(){var m=${JSON.stringify(
   Object.fromEntries(themes.map((t) => [t.id, t.universe])),
