@@ -44,7 +44,13 @@ export const projectsData: Project[] = [
       "An Angular 21 application that turns trending topics into ready-to-use video targeting plans.",
     role: "Frontend developer",
     date: "Dec 2025 – Oct 2026",
-    tools: ["Angular 21", "NgRx Signal Store", "Signals", "TypeScript", "Chart.js"],
+    tools: [
+      "Angular 21",
+      "NgRx Signal Store",
+      "Signals",
+      "TypeScript",
+      "Chart.js",
+    ],
     problem:
       "A video targeting plan takes several decisions in a row: which topics, which tactics, and how to show the result to others.",
     built: [
@@ -67,7 +73,13 @@ export const projectsData: Project[] = [
       "A React side panel that works inside a large advertising platform and applies targeting in bulk.",
     role: "Frontend developer",
     date: "Jun 2026 – Oct 2026",
-    tools: ["React 19", "TypeScript", "Redux Toolkit", "Vite", "Chrome extension APIs"],
+    tools: [
+      "React 19",
+      "TypeScript",
+      "Redux Toolkit",
+      "Vite",
+      "Chrome extension APIs",
+    ],
     problem:
       "Applying deals to many ad groups one at a time is slow and repetitive, and it is easy to miss one.",
     built: [
@@ -123,7 +135,8 @@ export const projectsData: Project[] = [
     hard: [
       "Keeping the ad timer right for ads of any length, after early versions stopped at fixed limits.",
     ],
-    outcome: "A preview that can be adjusted, exported and shared with a client.",
+    outcome:
+      "A preview that can be adjusted, exported and shared with a client.",
   },
   {
     id: 6,
@@ -144,6 +157,7 @@ export const projectsData: Project[] = [
     hard: [
       "Making pages faster without a rewrite, using lazy loading, smaller modules and simpler components.",
     ],
-    outcome: "Page load performance improved by 30% on the applications we reworked.",
+    outcome:
+      "Page load performance improved by 30% on the applications we reworked.",
   },
 ];

@@ -1,16 +1,16 @@
 export const personalData = {
-  name: "Divyansh Prakash",
+  name: "Divyansh Prakash Sharma",
   profile: "/pic3.jpg",
   designation: "Senior Software Engineer",
-  designationAlternateWords: [
-    "Developer.",
-    "Engineer.",
-    "Architect.",
-    "Innovator.",
-    "Designer.",
+  // Completes the sentence "…a senior software engineer building ___"
+  buildsWords: [
+    "Angular applications.",
+    "React tools.",
+    "Chrome extensions.",
+    "Advertising dashboards.",
   ],
   description:
-    "Frontend-focused Software Engineer with almost 6 years of experience building scalable single-page applications using Angular, React, TypeScript, and modern JavaScript. I currently lead frontend development across multiple projects, driving architecture decisions, mentoring engineers through code reviews, and building maintainable UI systems. My experience includes modern Angular patterns with Signals and RxJS, performance optimization, Chrome extension development, and close collaboration with backend teams to integrate REST APIs into reliable, data-driven products.",
+    "Frontend engineer with almost 6 years of experience building large single-page applications in Angular, TypeScript and React. I lead frontend work across two applications, set architecture and coding standards, and guide a team of 5 engineers. I build advertising tools, dashboards and Chrome extensions used in day-to-day campaign work.",
   email: "divyanshlko.1999@gmail.com",
   phone: "+91 8076828694",
   address: "Gurugram, India",
@@ -21,6 +21,12 @@ export const personalData = {
   twitter: "",
   stackOverflow: "",
   devUsername: "",
-  resume:
-    "/Divyansh_Prakash_Sharma_Resume.pdf",
+  resume: "/Divyansh_Prakash_Sharma_Resume.pdf",
+};
+
+export const education = {
+  degree: "B.Tech, Computer Science",
+  school: "Raj Kumar Goel Institute of Technology",
+  grade: "CGPA 8.26",
+  duration: "2017 – 2021",
 };

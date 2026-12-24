@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Divyansh Prakash Portfolio",
-    short_name: "Divyansh Prakash",
-    description: "A portfolio Progressive Web App built by Divyansh Prakash",
+    name: "Divyansh Prakash Sharma",
+    short_name: "DPS",
+    description:
+      "Portfolio of Divyansh Prakash Sharma, Senior Software Engineer",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",
@@ -33,20 +34,6 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
-      },
-    ],
-    screenshots: [
-      {
-        src: "/Pwa-logos/Logo-v1-white.png",
-        sizes: "1280x720",
-        type: "image/png",
-        form_factor: "wide",
-      },
-      {
-        src: "/Pwa-logos/Logo-v1-white.png",
-        sizes: "1080x1920",
-        type: "image/png",
-        form_factor: "narrow",
       },
     ],
   };

@@ -194,6 +194,71 @@ html:not([data-universe="comic"]) .comic-only,
   inset: 74% -20% -20% -20%;
 }
 
+/* ---------- Logo ---------- */
+.logo-shadow {
+  fill: rgb(127 29 29);
+}
+.logo-plate {
+  fill: rgb(var(--red-600));
+}
+.logo-letters {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 10;
+  stroke-linejoin: miter;
+}
+[data-universe="comic"] .logo-shadow {
+  fill: var(--line);
+}
+[data-universe="comic"] .logo-plate {
+  fill: var(--caption);
+  stroke: var(--line);
+  stroke-width: 4;
+}
+[data-universe="comic"] .logo-letters {
+  stroke: var(--line);
+}
+
+/* ---------- Shared layout ---------- */
+/* Projects swipe sideways on phones and sit in a grid on larger screens. */
+.project-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 20rem);
+  overflow-x: auto;
+  padding-block: 0.25rem 1rem;
+  scroll-padding-inline: 1rem;
+  scroll-snap-type: x mandatory;
+}
+.project-row > * {
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .project-row {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    overflow: visible;
+  }
+}
+@media (min-width: 1024px) {
+  .project-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.more summary {
+  list-style: none;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more[open] summary svg {
+  transform: rotate(180deg);
+}
+.more[open] .when-closed,
+.more:not([open]) .when-open {
+  display: none;
+}
+
 /* ---------- Switching ---------- */
 .theme-wipe {
   position: fixed;
@@ -278,7 +343,10 @@ html:not([data-universe="comic"]) .comic-only,
   height: 100%;
 }
 
-/* Soft glows belong to the original look. */
+/* Soft glows and glare belong to the original look. */
+[data-universe="comic"] .glare-wrapper {
+  display: none !important;
+}
 [data-universe="comic"] main [class*="blur-[1"] {
   display: none;
 }
@@ -358,6 +426,13 @@ html:not([data-universe="comic"]) .comic-only,
   display: none;
 }
 
+[data-universe="comic"] .skill {
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
 /* Buttons and fields */
 [data-universe="comic"] .action {
   border: 3px solid var(--line);
@@ -394,9 +469,6 @@ html:not([data-universe="comic"]) .comic-only,
 [data-universe="comic"] footer {
   border-top: 4px solid var(--line);
 }
-[data-theme="press"] .site-logo {
-  filter: brightness(0);
-}
 [data-universe="comic"] .theme-button {
   border: 3px solid var(--line);
   border-radius: 4px;
@@ -414,7 +486,7 @@ html:not([data-universe="comic"]) .comic-only,
 .comic-cover {
   --px: 0;
   --py: 0;
-  width: min(100%, 27rem);
+  width: min(100%, 22rem);
   margin-inline: auto;
   border: 5px solid var(--line);
   background: var(--line);
@@ -470,8 +542,14 @@ html:not([data-universe="comic"]) .comic-only,
   display: inline;
 }
 
-/* Character file */
-.character-file h3 {
+/* Fact card beside the introduction */
+.fact-file h3 {
+  padding: 0.75rem 1.25rem;
+  background: rgb(var(--red-500) / 0.14);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+[data-universe="comic"] .fact-file h3 {
   padding: 0.7rem 1.25rem;
   border-bottom: 3px solid var(--line);
   background: var(--caption);
@@ -479,20 +557,20 @@ html:not([data-universe="comic"]) .comic-only,
   font-family: var(--font-display), sans-serif;
   font-size: 1.35rem;
 }
-.character-file dl > div {
+.fact-file dl > div {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.1rem 1rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.6rem 1.25rem;
 }
-.character-file dl > div + div {
-  border-top: 2px solid var(--line);
+.fact-file dl > div + div {
+  border-top: 1px solid rgb(var(--white) / 0.12);
 }
-.character-file dt {
-  color: rgb(var(--soft-rgb));
+.fact-file dt {
+  color: rgb(var(--slate-400));
 }
-.character-file dd {
+.fact-file dd {
   font-weight: 700;
 }
 
@@ -505,8 +583,8 @@ html:not([data-universe="comic"]) .comic-only,
   --a: var(--art-1);
   --b: var(--art-2);
   content: "";
-  height: 7rem;
-  margin: 0 -2rem 0.5rem;
+  height: 4rem;
+  margin: 0 -1.5rem 0.25rem;
   border-bottom: 3px solid var(--line);
   background: repeating-conic-gradient(
     from 0deg at 50% 120%,

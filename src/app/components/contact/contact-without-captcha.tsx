@@ -77,8 +77,8 @@ const ContactWithoutCaptcha = () => {
   };
 
   return (
-    <div className="panel relative group p-8 lg:p-10 rounded-3xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl shadow-2xl">
-      <div className="flex flex-col gap-8">
+    <div className="panel relative group p-6 lg:p-8 rounded-2xl border border-white/5 bg-white/[0.02] backdrop-blur-3xl ">
+      <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <h3 className="text-2xl font-bold text-white tracking-tight">
             Send a Message
@@ -88,15 +88,19 @@ const ContactWithoutCaptcha = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="grid gap-5 sm:grid-cols-2">
           {/* Name Field */}
           <div className="flex flex-col gap-2 group/input">
-            <label className="text-sm font-bold text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors">
+            <label
+              htmlFor="contact-name"
+              className="text-sm font-semibold text-slate-400 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors"
+            >
               <User className="w-4 h-4" />
               Your Name
             </label>
             <input
-              className="bg-white/5 w-full border border-white/10 rounded-2xl focus:border-red-500/50 focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-5 py-4 text-white placeholder:text-slate-600"
+              id="contact-name"
+              className="bg-white/5 w-full border border-white/10 rounded-2xl focus:border-red-500/50 focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-4 py-3 text-white placeholder:text-slate-600"
               type="text"
               placeholder="John Doe"
               maxLength={100}
@@ -109,12 +113,16 @@ const ContactWithoutCaptcha = () => {
 
           {/* Email Field */}
           <div className="flex flex-col gap-2 group/input">
-            <label className="text-sm font-bold text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors">
+            <label
+              htmlFor="contact-email"
+              className="text-sm font-semibold text-slate-400 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors"
+            >
               <Mail className="w-4 h-4" />
               Your Email
             </label>
             <input
-              className={`bg-white/5 w-full border rounded-2xl focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-5 py-4 text-white placeholder:text-slate-600 ${error.email ? "border-red-500/50" : "border-white/10 focus:border-red-500/50"}`}
+              id="contact-email"
+              className={`bg-white/5 w-full border rounded-2xl focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-4 py-3 text-white placeholder:text-slate-600 ${error.email ? "border-red-500/50" : "border-white/10 focus:border-red-500/50"}`}
               type="email"
               placeholder="john@example.com"
               maxLength={100}
@@ -134,13 +142,17 @@ const ContactWithoutCaptcha = () => {
           </div>
 
           {/* Message Field */}
-          <div className="flex flex-col gap-2 group/input">
-            <label className="text-sm font-bold text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors">
+          <div className="sm:col-span-2 flex flex-col gap-2 group/input">
+            <label
+              htmlFor="contact-message"
+              className="text-sm font-semibold text-slate-400 flex items-center gap-2 group-focus-within/input:text-red-500 transition-colors"
+            >
               <MessageSquare className="w-4 h-4" />
               Your Message
             </label>
             <textarea
-              className="bg-white/5 w-full border border-white/10 rounded-2xl focus:border-red-500/50 focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-5 py-4 text-white placeholder:text-slate-600 resize-none"
+              id="contact-message"
+              className="bg-white/5 w-full border border-white/10 rounded-2xl focus:border-red-500/50 focus:bg-white/10 ring-0 outline-0 transition-all duration-300 px-4 py-3 text-white placeholder:text-slate-600 resize-none"
               placeholder="Tell me about your project..."
               maxLength={500}
               name="message"
@@ -152,7 +164,7 @@ const ContactWithoutCaptcha = () => {
             />
           </div>
 
-          <div className="flex flex-col gap-4 mt-2">
+          <div className="flex flex-col gap-4 sm:col-span-2">
             {error.required && (
               <p className="text-sm text-red-500 text-center font-medium">
                 Oops! Looks like some fields are still empty.
@@ -164,7 +176,7 @@ const ContactWithoutCaptcha = () => {
               onClick={handleSendMail}
               disabled={isLoading}
             >
-              <div className="relative flex items-center justify-center gap-2 bg-ground group-hover/btn:bg-transparent transition-all rounded-[15px] px-8 py-4 text-white font-bold uppercase tracking-widest text-sm">
+              <div className="relative flex items-center justify-center gap-2 bg-ground group-hover/btn:bg-transparent transition-all rounded-[15px] px-8 py-3.5 text-white font-bold uppercase tracking-widest text-sm">
                 {isLoading ? (
                   <div className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent" />
                 ) : (
@@ -178,9 +190,6 @@ const ContactWithoutCaptcha = () => {
           </div>
         </div>
       </div>
-
-      {/* Decorative Accent */}
-      <div className="base-only absolute w-1 h-20 bg-gradient-to-b from-red-600 to-transparent left-0 top-20 rounded-full" />
     </div>
   );
 };

@@ -1,16 +1,15 @@
 "use client";
-import img from "@/../public/logo.png";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Link as ScrollLink } from "react-scroll";
+import Logo from "@/themes/Logo";
 import ThemePicker from "@/themes/ThemePicker";
 
 const navItems = [
   { label: "About", to: "about" },
-  { label: "Experience", to: "experience" },
   { label: "Skills", to: "skills" },
+  { label: "Experience", to: "experience" },
   { label: "Projects", to: "projects" },
   { label: "Contact", to: "contact" },
 ];
@@ -83,18 +82,13 @@ const Navbar = () => {
           : "bg-transparent py-4"
       }`}
     >
-      <div className="container flex items-center justify-between mx-auto px-4 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 xl:px-0">
         <Link
           href="/"
+          aria-label="Home"
           className="transition-transform duration-300 hover:scale-105"
         >
-          <Image
-            src={img}
-            alt="Divyansh Prakash"
-            width={isScrolled ? 50 : 60}
-            height={isScrolled ? 50 : 60}
-            className="site-logo transition-all duration-500"
-          />
+          <Logo className="h-11 w-auto" />
         </Link>
 
         {/* Desktop Menu */}

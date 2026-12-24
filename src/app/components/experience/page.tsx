@@ -1,102 +1,84 @@
-"use client";
 import { experiences } from "@/../utils/Data/experience";
-import { BsPersonWorkspace } from "react-icons/bs";
-import { Calendar, Building2, ChevronRight } from "lucide-react";
+import { education } from "@/../utils/Data/PersonalData";
 import Themed from "@/themes/Themed";
-import SectionReveal from "../SectionReveal";
+import { ChevronDown, ChevronRight, GraduationCap } from "lucide-react";
+
+const Points = ({ items }: { items: string[] }) => (
+  <ul className="space-y-2">
+    {items.map((item) => (
+      <li key={item} className="flex items-start gap-3">
+        <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-red-600" />
+        <span className="leading-relaxed text-slate-400">{item}</span>
+      </li>
+    ))}
+  </ul>
+);
 
 function Experience() {
   return (
-    <div
-      id="experience"
-      className="relative z-50 py-16 lg:py-32  overflow-hidden"
-    >
-      {/* Decorative Background Blur */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-600/10 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="flex justify-center mb-20 lg:mb-32">
+    <section id="experience" className="relative py-10 lg:py-14">
+      <div className="mb-8 flex justify-center lg:mb-10">
         <div className="flex items-center">
-          <span className="ornament w-24 h-[2px] bg-gradient-to-r from-transparent to-red-600"></span>
-          <span className="section-title bg-ground border border-red-600/30 w-fit text-white p-3 px-8 text-2xl font-bold rounded-full shadow-[0_0_20px_rgba(220,38,38,0.2)]">
+          <span className="ornament h-[2px] w-10 bg-gradient-to-r from-transparent to-red-600 sm:w-24" />
+          <h2 className="section-title w-fit rounded-full border border-red-600/30 bg-ground p-3 px-8 text-2xl font-bold text-white shadow-[0_0_20px_rgba(220,38,38,0.2)]">
             <Themed base="Professional Journey" comic="The story so far" />
-          </span>
-          <span className="ornament w-24 h-[2px] bg-gradient-to-l from-transparent to-red-600"></span>
+          </h2>
+          <span className="ornament h-[2px] w-10 bg-gradient-to-l from-transparent to-red-600 sm:w-24" />
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 relative">
-        {/* Central Timeline Line */}
-        <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-red-600 via-red-950 to-transparent opacity-30" />
-
-        <div className="flex flex-col gap-16 lg:gap-24">
-          {experiences.map((exp, index) => (
-            <div key={exp.id} className="relative">
-              <SectionReveal direction={index % 2 === 0 ? "right" : "left"}>
-                <div
-                  className={`flex flex-col md:flex-row items-center gap-8 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-0 w-10 h-10 rounded-xl bg-ground border-2 border-red-600 flex items-center justify-center z-10 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
-                    <BsPersonWorkspace className="text-red-600 w-5 h-5" />
-                  </div>
-
-                  {/* Date Badge (Mobile: visible, Desktop: visible) */}
-                  <div
-                    className={`w-full pl-16 md:pl-0 md:w-1/2 flex ${index % 2 === 0 ? "md:justify-end" : "md:justify-start"}`}
-                  >
-                    <div className="caption bg-white/5 backdrop-blur-sm border border-white/10 px-4 py-2 rounded-full flex items-center gap-2 text-slate-400 text-sm font-medium">
-                      <Calendar className="w-4 h-4 text-red-600" />
-                      <span>
-                        <span className="comic-only">
-                          Chapter {experiences.length - index}{" "}
-                        </span>
-                        {exp.duration}
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4">
+        {experiences.map((exp, index) => {
+          const visible = exp.details.slice(0, index === 0 ? 3 : 2);
+          const folded = exp.details.slice(visible.length);
+          return (
+            <article
+              key={exp.id}
+              className="panel grid gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:grid-cols-[17rem_1fr] md:gap-8"
+            >
+              <div>
+                <h3 className="text-xl font-bold leading-tight text-white">
+                  {exp.title}
+                </h3>
+                <p className="mt-1 font-semibold text-red-500">{exp.company}</p>
+                <p className="caption mt-3 w-fit text-sm text-slate-400">
+                  <span className="comic-only">
+                    Chapter {experiences.length - index}:{" "}
+                  </span>
+                  {exp.duration}
+                </p>
+              </div>
+              <div>
+                <Points items={visible} />
+                {folded.length > 0 && (
+                  <details className="more mt-2">
+                    <summary className="flex min-h-[44px] w-fit cursor-pointer items-center gap-2 text-sm font-semibold text-red-500">
+                      <ChevronDown className="h-4 w-4" />
+                      <span className="when-closed">
+                        Show {folded.length} more
                       </span>
-                    </div>
-                  </div>
+                      <span className="when-open">Show less</span>
+                    </summary>
+                    <Points items={folded} />
+                  </details>
+                )}
+              </div>
+            </article>
+          );
+        })}
 
-                  {/* Content Card */}
-                  <div
-                    className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:text-left" : "md:text-left"}`}
-                  >
-                    <div className="panel group relative p-8 rounded-3xl border border-white/10 bg-white/[0.02] backdrop-blur-md hover:border-red-600/50 transition-all duration-500 shadow-xl hover:shadow-red-600/10">
-                      <div className="flex flex-col gap-4">
-                        <div className="flex flex-col gap-1">
-                          <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400">
-                            {exp.title}
-                          </h3>
-                          <div className="flex items-center gap-2 text-red-500 font-semibold">
-                            <Building2 className="w-4 h-4" />
-                            {exp.company}
-                          </div>
-                        </div>
-
-                        <div className="space-y-3 mt-2">
-                          {exp.details?.map((detail, idx) => (
-                            <div
-                              key={idx}
-                              className="flex gap-3 items-start group/item"
-                            >
-                              <ChevronRight className="w-4 h-4 text-red-600 mt-1 shrink-0 group-hover/item:translate-x-1 transition-transform" />
-                              <p className="text-slate-400 text-sm lg:text-base leading-relaxed group-hover/item:text-slate-200 transition-colors">
-                                {detail}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Animated Glow Border (Hover) */}
-                      <div className="base-only absolute inset-0 rounded-3xl bg-gradient-to-br from-red-600/20 via-transparent to-red-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                    </div>
-                  </div>
-                </div>
-              </SectionReveal>
-            </div>
-          ))}
-        </div>
+        <article className="panel flex flex-wrap items-center gap-x-8 gap-y-2 rounded-2xl border border-white/10 bg-white/[0.02] p-6">
+          <GraduationCap className="h-7 w-7 text-red-600" aria-hidden />
+          <div className="mr-auto">
+            <h3 className="text-xl font-bold text-white">{education.degree}</h3>
+            <p className="text-slate-400">
+              {education.school}, {education.grade}
+            </p>
+          </div>
+          <p className="caption text-sm text-slate-400">{education.duration}</p>
+        </article>
       </div>
-    </div>
+    </section>
   );
 }
 

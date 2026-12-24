@@ -30,7 +30,7 @@ const ScrollToTopButton = () => {
 
   return (
     <button
-      className={`fixed bottom-4 right-4 z-50 rounded-full bg-pink-500 text-white p-3 shadow-xl  duration-300 ${
+      className={`fixed bottom-4 right-4 z-50 rounded-full action border border-white/20 bg-ground text-white p-3 shadow-xl  duration-300 ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
       onClick={scrollToTop}

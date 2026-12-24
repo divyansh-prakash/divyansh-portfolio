@@ -44,7 +44,7 @@ const HeroSection = () => {
     () => {
       gsap.registerPlugin(SplitText);
 
-      const titles = personalData.designationAlternateWords;
+      const titles = personalData.buildsWords;
       let index = 0;
 
       // Initial Intro Animation
@@ -126,46 +126,41 @@ const HeroSection = () => {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[90vh] flex flex-col items-center justify-center py-12 lg:py-24 overflow-hidden"
+      className="relative flex flex-col items-center justify-center overflow-hidden py-8 lg:py-12"
     >
       {/* Background Ambient Glows */}
       <div className="absolute top-20 left-10 w-72 h-72 bg-red-600/10 blur-[120px] rounded-full animate-pulse" />
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-900/10 blur-[150px] rounded-full animate-pulse delay-700" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center px-4 md:px-8 relative z-10 w-full max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center px-4 relative z-10 w-full max-w-6xl mx-auto">
         {/* Left Side: Content */}
-        <div className="order-2 lg:order-1 flex flex-col items-start gap-8">
+        <div className="flex flex-col items-start gap-6">
           <div className="flex flex-col gap-4">
             <span className="hero-tag caption px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold tracking-[0.3em] w-fit">
               WELCOME TO MY UNIVERSE
             </span>
-            <h1 className="hero-heading text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1]">
+            <h1 className="hero-heading text-[2.6rem] sm:text-5xl lg:text-6xl font-black text-white leading-[1.1]">
               Crafting{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">
                 Digital
               </span>
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-800 to-red-950">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-800">
                 Masterpieces
               </span>
             </h1>
             <p className="hero-heading text-lg md:text-xl text-slate-400 max-w-xl leading-relaxed font-medium">
               I'm{" "}
               <span className="text-white font-bold">{personalData.name}</span>,
-              a professional
-              <span
-                className="text-red-500 ml-2 font-bold inline-block min-w-[200px]"
-                ref={designationRef}
-              >
-                {personalData.designation}
+              a senior software engineer at Silverpush. I guide a team of 5
+              engineers and build{" "}
+              <span className="block min-h-[1.7em] font-bold text-red-500">
+                <span ref={designationRef}>{personalData.buildsWords[0]}</span>
               </span>
-              <br />
-              dedicated to building high-performance, user-centric web
-              applications.
             </p>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-center gap-4">
             {socialLinks.length > 0 && (
               <div className="flex items-center gap-4">
                 {socialLinks.map((social) => {
@@ -188,7 +183,7 @@ const HeroSection = () => {
             <div className="hero-cta flex flex-wrap gap-4">
               <Link
                 href="/#contact"
-                className="action action-main group relative px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-red-900 text-white font-bold uppercase tracking-wider overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+                className="action action-main group relative px-6 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-red-900 text-white font-bold uppercase tracking-wider overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(239,68,68,0.3)]"
               >
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
                 <span className="relative flex items-center gap-2">
@@ -199,7 +194,7 @@ const HeroSection = () => {
               <Link
                 href={personalData.resume}
                 target="_blank"
-                className="action group px-8 py-4 rounded-2xl border border-white/10 bg-white/5 text-white font-bold uppercase tracking-wider transition-all hover:bg-white/10 hover:border-red-500/50 flex items-center gap-2"
+                className="action group px-6 py-3.5 rounded-2xl border border-white/10 bg-white/5 text-white font-bold uppercase tracking-wider transition-all hover:bg-white/10 hover:border-red-500/50 flex items-center gap-2"
               >
                 Get Resume{" "}
                 <MdDownload className="group-hover:translate-y-1 transition-transform" />
@@ -209,9 +204,12 @@ const HeroSection = () => {
         </div>
 
         {/* Right Side: Animated Code Card */}
-        <div className="order-1 lg:order-2 flex justify-center">
+        <div className="flex justify-center">
           <Tilt
-            perspective={1000}
+            perspective={1400}
+            tiltMaxAngleX={5}
+            tiltMaxAngleY={5}
+            glareBorderRadius="1.5rem"
             glareEnable={true}
             glareMaxOpacity={0.1}
             scale={1.02}
@@ -247,14 +245,20 @@ const HeroSection = () => {
                     <span className="text-slate-600 italic">02</span>
                     <p className="ml-4">
                       <span className="text-slate-200">name:</span>{" "}
-                      <span className="text-red-300">'Divyansh Prakash'</span>,
+                      <span className="text-red-300">
+                        'Divyansh Prakash Sharma'
+                      </span>
+                      ,
                     </p>
                   </div>
                   <div className="flex gap-4">
                     <span className="text-slate-600 italic">03</span>
                     <p className="ml-4">
                       <span className="text-slate-200">focus:</span>{" "}
-                      <span className="text-red-300">'Front end Mastery'</span>,
+                      <span className="text-red-300">
+                        'Frontend engineering'
+                      </span>
+                      ,
                     </p>
                   </div>
                   <div className="flex gap-4">
@@ -262,7 +266,7 @@ const HeroSection = () => {
                     <p className="ml-4">
                       <span className="text-slate-200">skills:</span> [
                       <span className="text-red-300">
-                        'Angular', 'Front end', 'AI-Assisted Development'
+                        'Angular', 'React', 'TypeScript'
                       </span>
                       ],
                     </p>

@@ -27,6 +27,7 @@ import {
   SiSonarqube,
   SiClaude,
 } from "react-icons/si";
+import { TbApi, TbSparkles } from "react-icons/tb";
 import { IconType } from "react-icons";
 
 export const getSkillIcon = (skill: string): IconType => {
@@ -51,6 +52,10 @@ export const getSkillIcon = (skill: string): IconType => {
       return SiGooglechrome;
     case "sonarqube":
       return SiSonarqube;
+    case "rest api integration":
+      return TbApi;
+    case "ai-assisted development":
+      return TbSparkles;
     case "claude code":
       return SiClaude;
     case "html":
@@ -58,6 +63,7 @@ export const getSkillIcon = (skill: string): IconType => {
     case "css":
       return SiCss3;
     case "javascript":
+    case "javascript (es6+)":
       return SiJavascript;
     case "js":
       return SiJavascript;

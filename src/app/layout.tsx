@@ -4,6 +4,7 @@ import "./globals.css";
 import "@/themes/themes.css";
 import ThemeBackdrop from "@/themes/ThemeBackdrop";
 import { DEFAULT_THEME, findTheme, themeBootScript } from "@/themes/themes";
+import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTopButton from "@/../utils/ScrollToTopButton";
@@ -30,44 +31,46 @@ const lettering = localFont({
   preload: false,
 });
 
+const title = "Divyansh Prakash Sharma | Senior Software Engineer, Frontend";
+const description =
+  "Frontend engineer with almost 6 years of experience in Angular, TypeScript and React. See selected work, experience and skills.";
+const preview = {
+  url: "/share-card.png",
+  width: 1200,
+  height: 630,
+  alt: "Divyansh Prakash Sharma, Senior Software Engineer, Frontend",
+};
+
 export const metadata: Metadata = {
-  title: "Divyansh Prakash Sharma | Senior Front end Developer",
-  description:
-    "Explore the portfolio of Divyansh Prakash, a Professional Front end Developer specializing in Angular, React, and modern web solutions. Built for performance and user experience.",
+  metadataBase: new URL("https://divyansh-portfolio-iota-livid.vercel.app"),
+  title,
+  description,
   keywords: [
-    "Divyansh Prakash",
-    "Front end Developer",
-    "Angular Portfolio",
-    "Software Engineer",
-    "React Developer",
+    "Divyansh Prakash Sharma",
+    "Senior Software Engineer",
+    "Frontend Engineer",
+    "Angular",
+    "React",
+    "TypeScript",
   ],
-  authors: [{ name: "Divyansh Prakash" }],
+  authors: [{ name: "Divyansh Prakash Sharma" }],
   openGraph: {
-    title: "Divyansh Prakash | Personal Portfolio",
-    description: "Front end Developer — Building the future of the web.",
-    url: "",
-    siteName: "Divyansh Prakash Portfolio",
-    images: [
-      {
-        url: "/Website-overview.png",
-        width: 1200,
-        height: 630,
-        alt: "Divyansh Prakash Portfolio Overview",
-      },
-    ],
+    title,
+    description,
+    url: "/",
+    siteName: "Divyansh Prakash Sharma",
+    images: [preview],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Divyansh Prakash | Front end Developer",
-    description: "Building modern web applications with Angular and React.",
-    images: ["/Website-overview.png"],
+    title,
+    description,
+    images: [preview],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  icons: { apple: "/Pwa-logos/new-icons/apple-icon-180.png" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -90,11 +93,10 @@ export default function RootLayout({
       >
         <ThemeBackdrop />
         <Navbar />
-        <main className="text-white">
-          <div className="container">{children}</div>
-        </main>
+        <main className="text-white">{children}</main>
         <ScrollToTopButton />
         <Footer />
+        <ToastContainer position="bottom-left" theme="dark" />
       </body>
     </html>
   );

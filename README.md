@@ -6,7 +6,7 @@ Built with Next.js, TypeScript and Tailwind CSS, from an open template by Ghost-
 
 ## Where the content is
 
-- `utils/Data/PersonalData.ts`: introduction, contact and resume link
+- `utils/Data/PersonalData.ts`: introduction, contact, education and resume link
 - `utils/Data/experience.ts`: jobs
 - `utils/Data/projects-data.ts`: selected work
 - `utils/Data/skills.ts`: skills
@@ -18,6 +18,7 @@ Visitors switch themes with the Theme button, and the site remembers their choic
 
 - `src/themes/themes.ts`: the list of themes, and `DEFAULT_THEME` for first-time visitors
 - `src/themes/themes.css`: the colours of each theme
+- `src/themes/Logo.tsx`: the DPS logo, which takes its colours from the theme
 - `src/themes/ComicCover.tsx`: the comic cover, an original character called The Architect
 
 To add a theme, add an entry to the list and a block of colours to the CSS.
