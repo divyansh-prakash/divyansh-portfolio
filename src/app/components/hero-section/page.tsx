@@ -256,7 +256,7 @@ const HeroSection = () => {
                     <p className="ml-4">
                       <span className="text-slate-200">focus:</span>{" "}
                       <span className="text-red-300">
-                        'Frontend engineering'
+                        'Frontend-focused full stack'
                       </span>
                       ,
                     </p>
