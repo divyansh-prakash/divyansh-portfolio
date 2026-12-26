@@ -10,7 +10,7 @@ export const personalData = {
     "Advertising dashboards.",
   ],
   description:
-    "Frontend engineer with almost 6 years of experience building large single-page applications in Angular, TypeScript and React. I lead frontend work across two applications, set architecture and coding standards, and guide a team of 5 engineers. I build advertising tools, dashboards and Chrome extensions used in day-to-day campaign work.",
+    "Frontend engineer with almost 6 years of experience building large single-page applications in Angular, TypeScript and React. I lead frontend work across two applications, set architecture and coding standards, and guide a team of 4 engineers. I build advertising tools, dashboards and Chrome extensions used in day-to-day campaign work.",
   email: "divyanshlko.1999@gmail.com",
   phone: "+91 8076828694",
   address: "Gurugram, India",
