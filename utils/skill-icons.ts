@@ -9,6 +9,9 @@ import {
   SiNodedotjs,
   SiMongodb,
   SiMysql,
+  SiPostgresql,
+  SiExpress,
+  SiJsonwebtokens,
   SiFirebase,
   SiGit,
   SiFigma,
@@ -53,6 +56,7 @@ export const getSkillIcon = (skill: string): IconType => {
     case "sonarqube":
       return SiSonarqube;
     case "rest api integration":
+    case "rest apis":
       return TbApi;
     case "ai-assisted development":
       return TbSparkles;
@@ -88,6 +92,12 @@ export const getSkillIcon = (skill: string): IconType => {
       return SiMongodb;
     case "mysql":
       return SiMysql;
+    case "express.js":
+      return SiExpress;
+    case "jwt":
+      return SiJsonwebtokens;
+    case "postgresql":
+      return SiPostgresql;
     case "firebase":
       return SiFirebase;
     case "git":

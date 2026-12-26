@@ -7,7 +7,7 @@ const facts = [
   { label: "Role", value: experiences[0].title },
   { label: "Company", value: experiences[0].company },
   { label: "Experience", value: "Almost 6 years" },
-  { label: "Team", value: "Guides 5 engineers" },
+  { label: "Team", value: "Guides 4 engineers" },
   { label: "Education", value: education.degree },
 ];
 

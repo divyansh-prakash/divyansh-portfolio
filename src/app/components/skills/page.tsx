@@ -37,12 +37,17 @@ function Skills() {
         {skillGroups.map((group) => (
           <div
             key={group.name}
-            className="grid gap-3 md:grid-cols-[7rem_1fr] md:gap-6"
+            className="grid gap-3 md:grid-cols-[9rem_1fr] md:gap-6"
           >
             <h3 className="text-lg font-bold text-white md:pt-2">
               {group.name}
+              {group.note && (
+                <span className="block text-sm font-medium text-slate-400">
+                  {group.note}
+                </span>
+              )}
             </h3>
-            <ul className="flex flex-wrap gap-2 sm:gap-3">
+            <ul className="flex flex-wrap content-start gap-2 sm:gap-3">
               {group.skills.map((skill) => (
                 <SkillItem key={skill} skill={skill} />
               ))}

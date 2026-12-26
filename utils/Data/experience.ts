@@ -7,15 +7,15 @@ export const experiences = [
     company: "Silverpush",
     duration: "May 2024 – Present",
     details: [
-      "Lead frontend development across 2 parallel applications, owning architecture decisions and guiding a team of 5 engineers.",
+      "Lead frontend development across 2 parallel applications, owning architecture decisions and guiding a team of 4 engineers.",
       "Developed a large Angular 18 campaign management application for almost 2 years, from campaign, ad group and creative screens to budget mapping and access control.",
+      "Design and integrate REST APIs with backend engineers, and contribute to the backend behind dashboards and multi-step workflows.",
       "Built 3 Chrome extensions end to end for advertising platforms with React, TypeScript and Redux Toolkit, with bulk actions, per-item status and saving in chunks when a platform rejected large requests.",
       "Built a campaign planning application in Angular 21 with NgRx Signal Store, covering trending topics, guided targeting selection, charts and downloads.",
       "Moved state out of Reactive Forms and services into a Signal Store layer, making state changes easier to predict and trace.",
       "Reduced unnecessary rendering in React applications with React.memo and hooks-based patterns.",
       "Built a React 19 tool that shows clients how an ad will look on a video page and exports the preview as a video.",
       "Set frontend coding standards, lead code reviews, and wrote a review guide for Angular code.",
-      "Work with backend engineers to design and integrate REST APIs for dashboards and multi-step workflows.",
     ],
   },
   {

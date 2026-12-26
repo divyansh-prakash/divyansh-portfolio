@@ -152,8 +152,8 @@ const HeroSection = () => {
             <p className="hero-heading text-lg md:text-xl text-slate-400 max-w-xl leading-relaxed font-medium">
               I'm{" "}
               <span className="text-white font-bold">{personalData.name}</span>,
-              a senior software engineer at Silverpush. I guide a team of 5
-              engineers and build{" "}
+              a senior software engineer at Silverpush. I lead a team of 4
+              engineers, turning complex ideas into{" "}
               <span className="block min-h-[1.7em] font-bold text-red-500">
                 <span ref={designationRef}>{personalData.buildsWords[0]}</span>
               </span>
@@ -256,7 +256,7 @@ const HeroSection = () => {
                     <p className="ml-4">
                       <span className="text-slate-200">focus:</span>{" "}
                       <span className="text-red-300">
-                        'Frontend engineering'
+                        'Frontend-focused full stack'
                       </span>
                       ,
                     </p>
@@ -266,7 +266,7 @@ const HeroSection = () => {
                     <p className="ml-4">
                       <span className="text-slate-200">skills:</span> [
                       <span className="text-red-300">
-                        'Angular', 'React', 'TypeScript'
+                        'Angular', 'React', 'TypeScript', 'Node.js'
                       </span>
                       ],
                     </p>
