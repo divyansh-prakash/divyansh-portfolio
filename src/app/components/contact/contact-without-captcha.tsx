@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import { TbMailForward } from "react-icons/tb";
 import { toast } from "react-toastify";
 import { isValidEmail } from "@/../utils/check-email";
+import { personalData } from "@/../utils/Data/PersonalData";
 import { User, Mail, MessageSquare } from "lucide-react";
 
 const ContactWithoutCaptcha = () => {
@@ -68,11 +69,11 @@ const ContactWithoutCaptcha = () => {
       }
     } catch (error: unknown) {
       setIsLoading(false);
-      if (error instanceof Error) {
-        toast.error(error.message);
-      } else {
-        toast.error("An unexpected error occurred.");
-      }
+      // EmailJS rejects with { status, text } or a string, not an Error.
+      console.error("Contact form failed to send:", error);
+      toast.error(
+        `Your message could not be sent. Please email me at ${personalData.email} instead.`,
+      );
     }
   };
 
